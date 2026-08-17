@@ -1,0 +1,35 @@
+{{- range $name, $service := .Values.services }}
+{{- if $service.enabled }}
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+
+spec:
+  replicas: {{ $service.replicas }}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+
+    spec:
+      imagePullSecrets:
+        - name: <SECRET_NAME>
+      containers:
+        - name: {{ $name }}
+          image: "{{ $service.image.repository }}:{{ $service.image.tag }}"
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: {{ $service.containerPort }}
+              protocol: TCP
+
+
+---
+{{- end }}
+{{- end }}
+          

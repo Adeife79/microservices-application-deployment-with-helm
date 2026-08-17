@@ -1,0 +1,62 @@
+imagePullSecrets:
+  - name: <SECRET_NAME>
+
+services:
+  restaurant-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/restaurant-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000
+
+
+  menu-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/menu-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000
+
+  
+  order-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/order-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000
+
+
+  payment-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/payment-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000
+
+
+  delivery-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/delivery-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000
+
+
+  notification-service:
+    enabled: true
+    replicas: 1
+    image:
+      repository: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/notification-service
+      tag: latest
+    containerPort: 8000
+    servicePort: 8000

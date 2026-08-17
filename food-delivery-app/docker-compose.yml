@@ -1,0 +1,42 @@
+services:
+  restaurant-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/restaurant-service:latest
+    container_name: restaurant-service-container
+    ports:
+      - "8001:8000"
+
+  menu-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/menu-service:latest
+    container_name: menu-service-container
+    ports:
+      - "8002:8000"
+
+    
+  order-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/order-service:latest
+    container_name: order-service-container
+    ports:
+      - "8003:8000"
+
+
+  payment-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/payment-service:latest
+    container_name: payment-service-container
+    ports: 
+      - "8004:8000"
+
+  delivery-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/delivery-service:latest
+    container_name: delivery-service-container
+    ports:
+      - "8005:8000"
+
+  notification-service:
+    image: <ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/notification-service:latest
+    container_name: notification-service-container
+    ports:
+      - "8006:8000"
+
+networks:
+  quickbite-network:
+    driver: bridge

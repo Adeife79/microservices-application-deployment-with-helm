@@ -1,0 +1,23 @@
+{{- range $name, $service := .Values.services }}
+{{- if $service.enabled }}
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+
+spec:
+  type: LoadBalancer
+  ports:
+    - port: {{ $service.servicePort }}
+      targetPort: {{ $service.containerPort}}
+      protocol: TCP
+
+  selector:
+    app: {{ $name }}
+
+
+---
+{{- end }}
+
+{{- end }}
